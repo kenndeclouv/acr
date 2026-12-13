@@ -3,14 +3,93 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Member — Auto Club Raise</title>
+    <!-- ===== SEO ===== -->
+    <title>Member | Auto Club Raise (ACR) Komunitas Motor Malang</title>
     <meta
       name="description"
-      content="Daftar member Auto Club Raise, komunitas motor Malang."
+      content="Daftar member Auto Club Raise (ACR), komunitas anak motor Malang. Cari member dan lihat motornya, dari sport, matic, bebek, sampai klasik."
     />
+    <meta
+      name="keywords"
+      content="member Auto Club Raise, anggota ACR, Club RAISE, 651 Motoring, komunitas motor Malang, daftar member komunitas motor"
+    />
+    <meta name="author" content="Auto Club Raise" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://acraise.my.id/member/" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <!-- Lokasi -->
+    <meta name="geo.region" content="ID-JI" />
+    <meta name="geo.placename" content="Malang" />
+    <meta name="geo.position" content="-7.9797;112.6304" />
+    <meta name="ICBM" content="-7.9797, 112.6304" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Auto Club Raise" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:url" content="https://acraise.my.id/member/" />
+    <meta property="og:title" content="Member | Auto Club Raise (ACR)" />
+    <meta
+      property="og:description"
+      content="Daftar member Auto Club Raise, komunitas anak motor Malang. Lihat siapa aja dan motornya."
+    />
+    <meta property="og:image" content="https://acraise.my.id/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Logo Auto Club Raise" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Member | Auto Club Raise (ACR)" />
+    <meta
+      name="twitter:description"
+      content="Daftar member Auto Club Raise, komunitas anak motor Malang."
+    />
+    <meta name="twitter:image" content="https://acraise.my.id/og-image.png" />
+
+    <!-- Favicon -->
+    <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Structured data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": "Member Auto Club Raise",
+        "url": "https://acraise.my.id/member/",
+        "description": "Daftar member Auto Club Raise, komunitas anak motor Malang.",
+        "inLanguage": "id",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "Auto Club Raise",
+          "url": "https://acraise.my.id/"
+        },
+        "breadcrumb": {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Beranda",
+              "item": "https://acraise.my.id/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Member",
+              "item": "https://acraise.my.id/member/"
+            }
+          ]
+        }
+      }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Noto+Sans+JP:wght@500;900&display=swap"
       rel="stylesheet"
     />
     <style>
@@ -84,7 +163,7 @@
         text-decoration: line-through;
       }
       .top {
-        padding: 130px 0 0;
+        padding: 90px 0 0;
       }
       .top h1 {
         font-size: clamp(80px, 21vw, 340px);
@@ -322,6 +401,85 @@
       footer b {
         color: var(--red);
       }
+      /* ===== TEMA JEPANG ===== */
+      .jp {
+        font-family:
+          "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+        font-stretch: 100%;
+        text-transform: none;
+        letter-spacing: 0;
+        font-weight: 900;
+      }
+      .toprow {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 20px;
+        padding: 0 var(--pad);
+        margin-bottom: clamp(16px, 2.4vw, 30px);
+      }
+      .seal {
+        display: grid;
+        place-items: center;
+        width: clamp(48px, 4.8vw, 72px);
+        aspect-ratio: 1;
+        background: var(--red);
+        color: #fff;
+        font-size: clamp(26px, 2.8vw, 42px);
+        line-height: 1;
+        box-shadow:
+          inset 0 0 0 3px var(--red),
+          inset 0 0 0 5px #fff;
+        transform: rotate(-6deg);
+      }
+      .kana {
+        font-size: clamp(13px, 1.2vw, 18px);
+        letter-spacing: 0.3em;
+        font-weight: 500;
+        color: var(--mute);
+        text-align: right;
+      }
+      .kick {
+        display: block;
+        font-size: clamp(14px, 1.3vw, 18px);
+        letter-spacing: 0.3em;
+        color: var(--red);
+      }
+      .list .n.jp {
+        font-size: clamp(20px, 2.6vw, 40px);
+        line-height: 1;
+        white-space: nowrap;
+      }
+      .join {
+        position: relative;
+        overflow: hidden;
+      }
+      .join > *:not(.ghost) {
+        position: relative;
+        z-index: 1;
+      }
+      .join .kick {
+        margin-bottom: clamp(12px, 2vw, 22px);
+      }
+      .ghost {
+        position: absolute;
+        right: -2vw;
+        bottom: -10vw;
+        font-size: clamp(220px, 46vw, 760px);
+        line-height: 1;
+        color: transparent;
+        -webkit-text-stroke: 2px rgba(255, 255, 255, 0.14);
+        pointer-events: none;
+        user-select: none;
+      }
+      @media (max-width: 760px) {
+        .kana {
+          display: none;
+        }
+        .list li {
+          grid-template-columns: 58px 1fr !important;
+        }
+      }
       @media (max-width: 760px) {
         nav div {
           gap: 14px;
@@ -363,6 +521,10 @@
     </nav>
 
     <header class="top">
+      <div class="toprow">
+        <span class="seal jp" aria-hidden="true">仲</span
+        ><span class="kana jp">会員名簿 · メンバー</span>
+      </div>
       <h1 class="d" aria-label="Member Raise">
         <span><i>Member</i></span
         ><span><i class="r">Raise.</i></span>
@@ -391,6 +553,8 @@
     </p>
 
     <section class="join" id="gabung">
+      <span class="ghost jp" aria-hidden="true">仲</span>
+      <span class="kick jp">仲間募集</span>
       <h2 class="d">Mau masuk<em>?</em></h2>
       <p>
         Ngopi dulu bareng arek-arek, baru kenal semua. Baca rules sebelum
@@ -398,7 +562,7 @@
       </p>
       <a
         class="b"
-        href="https://discord.gg/2xRjXPskT"
+        href="https://discord.gg/RK6WYM2GAq"
         target="_blank"
         rel="noopener"
         >Gabung Discord</a
@@ -406,7 +570,8 @@
     </section>
 
     <footer>
-      <span>© Auto Club Raise. Malang.</span><b>Stop jomok saaken bojomu.</b>
+      <span>© Auto Club Raise. Malang · マラン</span
+      ><b>Stop jomok saaken bojomu.</b>
     </footer>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -438,6 +603,14 @@
           count = document.getElementById("count"),
           empty = document.getElementById("empty");
         var active = "Semua";
+        function kj(n) {
+          var d = "〇一二三四五六七八九";
+          if (n < 10) return d[n];
+          if (n < 20) return "十" + (n % 10 ? d[n % 10] : "");
+          if (n < 100)
+            return d[Math.floor(n / 10)] + "十" + (n % 10 ? d[n % 10] : "");
+          return String(n);
+        }
         function esc(s) {
           var d = document.createElement("div");
           d.textContent = s == null ? "" : s;
@@ -470,8 +643,8 @@
             '" data-t="' +
             esc(m.tipe) +
             '">' +
-            '<span class="n">' +
-            (i + 1) +
+            '<span class="n jp">' +
+            kj(i + 1) +
             '</span><span class="nm">' +
             esc(m.nama) +
             "</span>" +
@@ -592,6 +765,19 @@
           stagger: 0.14,
         });
         gsap.from(".tools", { opacity: 0, y: 20, duration: 0.8, delay: 0.7 });
+        gsap.fromTo(
+          ".seal",
+          { scale: 2.4, opacity: 0, rotation: -24 },
+          {
+            scale: 1,
+            opacity: 1,
+            rotation: -6,
+            duration: 0.45,
+            ease: "power4.in",
+            delay: 0.9,
+          },
+        );
+        gsap.from(".kana", { opacity: 0, x: 20, duration: 0.8, delay: 1 });
         gsap.from(".list li", {
           clipPath: "inset(0 100% 0 0)",
           duration: 0.8,
