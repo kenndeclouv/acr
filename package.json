@@ -1,0 +1,12 @@
+{
+  "name": "acr-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "img": "node scripts/optimize.mjs",
+    "img:clean": "node scripts/optimize.mjs --delete"
+  },
+  "devDependencies": {
+    "sharp": "^0.33.5"
+  }
+}
