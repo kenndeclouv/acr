@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- ===== SEO ===== -->
+    <title>Auto Club Raise (ACR) | Komunitas Motor Malang</title>
+    <meta
+      name="description"
+      content="Auto Club Raise (ACR) adalah komunitas anak motor berbasis di Malang. Motor apa aja boleh, ketemuan, ngopi santai, dan kondusif. Gabung lewat Instagram, Discord, atau WhatsApp."
+    />
+    <meta
+      name="keywords"
+      content="Auto Club Raise, ACR, Club RAISE, 651 Motoring, komunitas motor Malang, club motor Malang, kopdar motor Malang, ngopi motor Malang"
+    />
+    <meta name="author" content="Auto Club Raise" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://acraise.my.id/" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <!-- Lokasi -->
+    <meta name="geo.region" content="ID-JI" />
+    <meta name="geo.placename" content="Malang" />
+    <meta name="geo.position" content="-7.9797;112.6304" />
+    <meta name="ICBM" content="-7.9797, 112.6304" />
+
+    <!-- Open Graph (WhatsApp, Discord, Facebook, dll) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Auto Club Raise" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:url" content="https://acraise.my.id/" />
+    <meta
+      property="og:title"
+      content="Auto Club Raise (ACR) | Komunitas Motor Malang"
+    />
+    <meta
+      property="og:description"
+      content="Komunitas anak motor Malang. Motor apa aja, ketemuan, ngopi santai. Baca rules, lalu gabung."
+    />
+    <meta property="og:image" content="https://acraise.my.id/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Logo Auto Club Raise" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Auto Club Raise (ACR) | Komunitas Motor Malang"
+    />
+    <meta
+      name="twitter:description"
+      content="Komunitas anak motor Malang. Motor apa aja, ketemuan, ngopi santai."
+    />
+    <meta name="twitter:image" content="https://acraise.my.id/og-image.png" />
+
+    <!-- Favicon -->
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Structured data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Auto Club Raise",
+        "alternateName": ["ACR", "Club RAISE", "651 Motoring"],
+        "url": "https://acraise.my.id/",
+        "logo": "https://acraise.my.id/og-image.png",
+        "description": "Komunitas anak motor berbasis di Malang. Motor apa aja, ketemuan, ngopi santai.",
+        "areaServed": { "@type": "City", "name": "Malang" },
+        "sameAs": [
+          "https://www.instagram.com/ac.raise",
+          "https://discord.gg/2xRjXPskT"
+        ]
+      }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #fff;
+        --ink: #000;
+        --red: #b30000;
+        --mute: #6b6b6b;
+        --line: #000;
+        --pad: clamp(16px, 3vw, 40px);
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+        font-size: 17px;
+        line-height: 1.5;
+        overflow-x: hidden;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      :focus-visible {
+        outline: 3px solid var(--red);
+        outline-offset: 3px;
+      }
+      .d {
+        font-stretch: 62%;
+        font-weight: 900;
+        text-transform: uppercase;
+        line-height: 0.82;
+        letter-spacing: -0.02em;
+      }
+      nav {
+        position: fixed;
+        inset: 0 0 auto 0;
+        z-index: 20;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 14px var(--pad);
+        mix-blend-mode: difference;
+        color: #fff;
+      }
+      nav b {
+        font-stretch: 62%;
+        font-weight: 900;
+        font-size: 22px;
+        letter-spacing: 0.02em;
+      }
+      nav div {
+        display: flex;
+        gap: clamp(14px, 2.5vw, 32px);
+        font-weight: 600;
+        font-size: 15px;
+      }
+      nav a:hover {
+        text-decoration: line-through;
+      }
+      .hero {
+        min-height: 100svh;
+        padding: 90px var(--pad) var(--pad);
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        position: relative;
+        overflow: hidden;
+      }
+      .h1 span.row {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        overflow: visible;
+        margin-right: calc(var(--pad) * -1);
+        padding-bottom: 0;
+      }
+      .hero .logo {
+        display: block;
+        overflow: visible;
+        padding: 0;
+        flex: none;
+        height: 0.82em;
+        aspect-ratio: 1;
+        margin-bottom: 0.06em;
+      }
+      .hero .logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
+      }
+      .h1 {
+        font-size: clamp(84px, 23vw, 380px);
+        position: relative;
+        z-index: 2;
+      }
+      .h1 span {
+        display: block;
+        overflow: hidden;
+        padding-bottom: 0.06em;
+      }
+      .h1 i {
+        display: block;
+        font-style: normal;
+      }
+      .h1 .r {
+        color: var(--red);
+      }
+      .meta {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap;
+        border-top: 3px solid var(--ink);
+        margin-top: clamp(18px, 3vw, 36px);
+        padding-top: 14px;
+        font-weight: 600;
+      }
+      .meta span:last-child {
+        color: var(--mute);
+      }
+      .mq {
+        background: var(--ink);
+        color: #fff;
+        overflow: hidden;
+        white-space: nowrap;
+        padding: 18px 0;
+        border-block: 3px solid var(--ink);
+      }
+      .mq div {
+        display: inline-flex;
+        gap: 48px;
+        padding-right: 48px;
+        font-stretch: 62%;
+        font-weight: 900;
+        font-size: clamp(34px, 6vw, 84px);
+        text-transform: uppercase;
+        line-height: 1;
+      }
+      .mq em {
+        font-style: normal;
+        color: var(--red);
+      }
+      section {
+        padding: clamp(70px, 12vw, 170px) var(--pad);
+      }
+      .about {
+        display: grid;
+        grid-template-columns: 1fr 1.4fr;
+        gap: clamp(24px, 6vw, 100px);
+      }
+      .about h2 {
+        font-size: clamp(56px, 10vw, 160px);
+      }
+      .about p {
+        font-size: clamp(22px, 2.6vw, 38px);
+        line-height: 1.18;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        max-width: 24em;
+      }
+      .about p + p {
+        margin-top: 1em;
+        color: var(--mute);
+        font-size: clamp(17px, 1.5vw, 21px);
+        font-weight: 500;
+        line-height: 1.5;
+      }
+      .facts {
+        grid-column: 1/-1;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        border-top: 3px solid var(--ink);
+        margin-top: clamp(30px, 5vw, 70px);
+      }
+      .facts div {
+        padding: 22px 22px 0 0;
+      }
+      .facts b {
+        display: block;
+        font-stretch: 62%;
+        font-weight: 900;
+        text-transform: uppercase;
+        font-size: clamp(34px, 4.6vw, 72px);
+        line-height: 0.9;
+        margin-bottom: 8px;
+      }
+      .facts span {
+        color: var(--mute);
+        font-weight: 500;
+      }
+      .rules {
+        padding: 0 0 clamp(70px, 12vw, 170px);
+      }
+      .rules h2 {
+        font-size: clamp(64px, 15vw, 260px);
+        margin-bottom: clamp(24px, 4vw, 56px);
+        padding: 0 var(--pad);
+      }
+      .rules h2 em {
+        font-style: normal;
+        color: var(--red);
+      }
+      .rl {
+        list-style: none;
+        border-top: 3px solid var(--ink);
+      }
+      .rl li {
+        display: grid;
+        grid-template-columns: clamp(54px, 9vw, 140px) 1fr;
+        align-items: baseline;
+        gap: 12px;
+        padding: clamp(14px, 2vw, 26px) var(--pad);
+        border-bottom: 1px solid var(--ink);
+        transition:
+          padding 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+          background 0.35s,
+          color 0.35s;
+        cursor: default;
+      }
+      .rl li:hover {
+        padding-left: calc(var(--pad) + clamp(10px, 2vw, 28px));
+        background: var(--ink);
+        color: #fff;
+      }
+      .rl b {
+        font-stretch: 62%;
+        font-weight: 900;
+        font-size: clamp(30px, 5vw, 76px);
+        line-height: 0.9;
+        color: var(--red);
+      }
+      .rl p {
+        overflow-wrap: anywhere;
+        font-size: clamp(20px, 3vw, 44px);
+        font-weight: 700;
+        line-height: 1.1;
+        letter-spacing: -0.015em;
+      }
+      .rl li.hot b {
+        color: var(--ink);
+      }
+      .rl li.hot {
+        background: var(--red);
+        color: #fff;
+      }
+      .rl li.hot b {
+        color: #fff;
+      }
+      .rl li.hot:hover {
+        background: var(--ink);
+      }
+      .join {
+        background: var(--ink);
+        color: #fff;
+      }
+      .join h2 {
+        font-size: clamp(60px, 13vw, 220px);
+        margin-bottom: clamp(30px, 5vw, 70px);
+      }
+      .join h2 em {
+        font-style: normal;
+        color: var(--red);
+      }
+      .lk a {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 16px;
+        padding: clamp(16px, 2.4vw, 30px) 0;
+        border-top: 1px solid #fff;
+        font-stretch: 62%;
+        font-weight: 900;
+        text-transform: uppercase;
+        font-size: clamp(34px, 7vw, 110px);
+        line-height: 0.95;
+        transition:
+          color 0.25s,
+          padding 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      .lk a:last-child {
+        border-bottom: 1px solid #fff;
+      }
+      .lk a:hover {
+        color: var(--red);
+        padding-left: clamp(10px, 2vw, 28px);
+      }
+      .lk small {
+        font-stretch: 100%;
+        font-weight: 500;
+        font-size: 15px;
+        text-transform: none;
+        color: #aaa;
+        text-align: right;
+      }
+      footer {
+        padding: 28px var(--pad);
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        font-weight: 600;
+        background: #fff;
+      }
+      footer b {
+        color: var(--red);
+      }
+      @media (max-width: 760px) {
+        .about {
+          grid-template-columns: 1fr;
+        }
+        .facts {
+          grid-template-columns: 1fr;
+        }
+        .h1 {
+          position: static;
+        }
+        .h1 span.row {
+          display: block;
+          margin-right: 0;
+        }
+        .hero .logo {
+          position: absolute;
+          top: 13vh;
+          right: 0;
+          width: 62vw;
+          height: auto;
+          margin: 0;
+        }
+        nav div {
+          gap: 14px;
+          font-size: 13px;
+        }
+        .rl li:hover {
+          padding-left: var(--pad);
+        }
+        .lk small {
+          display: none;
+        }
+      }
+      @media (max-width: 380px) {
+        body {
+          font-size: 16px;
+        }
+        .rl li {
+          grid-template-columns: 44px 1fr;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+        html {
+          scroll-behavior: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <b>ACR</b>
+      <div>
+        <a href="#tentang">Tentang</a><a href="#rules">Rules</a
+        ><a href="#gabung">Gabung</a><a class="m" href="/member/">Member</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <h1 class="h1 d" aria-label="Auto Club Raise">
+        <span><i>Auto Club</i></span>
+        <span class="row"
+          ><span><i class="r">Raise.</i></span
+          ><span class="logo"
+            ><img src="image.png" alt="Logo Auto Club Raise" /></span
+        ></span>
+      </h1>
+      <div class="meta">
+        <span>Club RAISE / 651 Motoring</span><span>Malang, Jawa Timur</span>
+      </div>
+    </header>
+
+    <div class="mq" aria-hidden="true">
+      <div>
+        <span>Motor apa aja</span><em>✕</em><span>Ngopi santai</span><em>✕</em
+        ><span>Kondusif</span><em>✕</em><span>Motor apa aja</span><em>✕</em
+        ><span>Ngopi santai</span><em>✕</em><span>Kondusif</span><em>✕</em>
+      </div>
+    </div>
+
+    <section class="about" id="tentang">
+      <h2 class="d">Tentang</h2>
+      <div>
+        <p>
+          Komunitas anak motor berbasis di Malang. Merek apa aja, cc berapa aja,
+          yang penting ketemu dan ngopi.
+        </p>
+        <p>
+          Gak ada syarat motor. Dateng, ngobrol, kenalan sama arek-arek ACR.
+          Rules-nya ada di bawah, dibaca dulu.
+        </p>
+      </div>
+      <div class="facts">
+        <div>
+          <b>Motor apa aja</b
+          ><span>Matic, bebek, sport, klasik. Semua boleh.</span>
+        </div>
+        <div>
+          <b>Ketemuan</b><span>Kopian santai, kondusif, no drama.</span>
+        </div>
+        <div>
+          <b>Malang</b><span>Basis kumpul di Malang dan sekitarnya.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="rules" id="rules">
+      <h2 class="d">Rules <em>!!!</em></h2>
+      <ol class="rl">
+        <li>
+          <b>1</b>
+          <p>Kondusif saat meet</p>
+        </li>
+        <li>
+          <b>2</b>
+          <p>Ojok bengok bengok pas ndk kopian</p>
+        </li>
+        <li>
+          <b>3</b>
+          <p>Lek autis ojok bengok²</p>
+        </li>
+        <li class="hot">
+          <b>4</b>
+          <p>Dikandani ga mempan diplokoto ditempat</p>
+        </li>
+        <li>
+          <b>5</b>
+          <p>Jika teman tertinggal ditunggu</p>
+        </li>
+        <li>
+          <b>6</b>
+          <p>Ikuti kata seng mimpin lek nr</p>
+        </li>
+        <li class="hot">
+          <b>7</b>
+          <p>Lek riski golek perkoro keplaki rame rame</p>
+        </li>
+        <li>
+          <b>8</b>
+          <p>Lek mari request lagu ojo langsung ngaleh</p>
+        </li>
+        <li>
+          <b>9</b>
+          <p>Lek ate nyeting ndek dalan gede ojk ndk kopian</p>
+        </li>
+        <li>
+          <b>10</b>
+          <p>Onok member wedok ojok cabul</p>
+        </li>
+        <li>
+          <b>11</b>
+          <p>
+            Lek ono seng baru join diajak ngopi sek ben kenal kabeh karo arek2
+            ACR, wedine ono nggak cocok karo arek2 ACR
+          </p>
+        </li>
+        <li>
+          <b>12</b>
+          <p>
+            Kalo ngomong di grup atau di RL dipikir dulu, ojok asal nyeplos gak
+            dipikir sek dampak e
+          </p>
+        </li>
+        <li class="hot">
+          <b>13</b>
+          <p>NEK GUYON ONOK WAYAE!</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="join" id="gabung">
+      <h2 class="d">Gabung<em>.</em></h2>
+      <div class="lk">
+        <a
+          href="https://www.instagram.com/ac.raise"
+          target="_blank"
+          rel="noopener"
+          >Instagram <small>@ac.raise</small></a
+        >
+        <a href="https://discord.gg/2xRjXPskT" target="_blank" rel="noopener"
+          >Discord <small>Ngobrol & info meet</small></a
+        >
+        <a
+          href="https://chat.whatsapp.com/C6UEqr9SNOtCRDBu0bStRp?s=sw&p=a&ilr=0"
+          target="_blank"
+          rel="noopener"
+          >WhatsApp <small>Versi 18+</small></a
+        >
+      </div>
+    </section>
+
+    <footer>
+      <span>© Auto Club Raise. Malang.</span><b>Stop jomok saaken bojomu.</b>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script>
+      (function () {
+        if (
+          !window.gsap ||
+          matchMedia("(prefers-reduced-motion: reduce)").matches
+        )
+          return;
+        gsap.registerPlugin(ScrollTrigger);
+        // satu momen utama: judul naik, logo muter masuk
+        var tl = gsap.timeline({ defaults: { ease: "power4.out" } });
+        tl.from(".h1 i", { yPercent: 110, duration: 1.2, stagger: 0.14 })
+          .from(
+            ".hero .logo",
+            { rotation: -40, scale: 0.7, opacity: 0, duration: 1.5 },
+            0.1,
+          )
+          .from(".meta", { opacity: 0, y: 20, duration: 0.8 }, 0.8);
+        gsap.fromTo(
+          ".hero .logo img",
+          { rotation: 0 },
+          {
+            rotation: 12,
+            transformOrigin: "50% 50%",
+            ease: "none",
+            scrollTrigger: {
+              trigger: ".hero",
+              start: "top top",
+              end: "bottom top",
+              scrub: true,
+            },
+          },
+        );
+        // marquee
+        var m = document.querySelector(".mq div");
+        m.parentNode.appendChild(m.cloneNode(true));
+        gsap.to(".mq div", {
+          xPercent: -100,
+          ease: "none",
+          duration: 28,
+          repeat: -1,
+        });
+        // judul section: huruf geser pas di-scroll
+        gsap.utils.toArray(".d").forEach(function (el) {
+          if (el.classList.contains("h1")) return;
+          gsap.from(el, {
+            xPercent: -8,
+            opacity: 0.15,
+            ease: "none",
+            scrollTrigger: {
+              trigger: el,
+              start: "top 95%",
+              end: "top 55%",
+              scrub: true,
+            },
+          });
+        });
+        gsap.from(".rl li", {
+          clipPath: "inset(0 100% 0 0)",
+          duration: 0.9,
+          ease: "power3.out",
+          stagger: 0.06,
+          scrollTrigger: { trigger: ".rl", start: "top 80%" },
+        });
+      })();
+    </script>
+  </body>
+</html>

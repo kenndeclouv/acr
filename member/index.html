@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Member — Auto Club Raise</title>
+    <meta
+      name="description"
+      content="Daftar member Auto Club Raise, komunitas motor Malang."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #fff;
+        --ink: #000;
+        --red: #b30000;
+        --mute: #6b6b6b;
+        --pad: clamp(16px, 3vw, 40px);
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+        font-size: 17px;
+        line-height: 1.5;
+        overflow-x: hidden;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      button,
+      input {
+        font: inherit;
+        color: inherit;
+      }
+      :focus-visible {
+        outline: 3px solid var(--red);
+        outline-offset: 3px;
+      }
+      .d {
+        font-stretch: 62%;
+        font-weight: 900;
+        text-transform: uppercase;
+        line-height: 0.82;
+        letter-spacing: -0.02em;
+      }
+      nav {
+        position: fixed;
+        inset: 0 0 auto 0;
+        z-index: 20;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 14px var(--pad);
+        mix-blend-mode: difference;
+        color: #fff;
+      }
+      nav b {
+        font-stretch: 62%;
+        font-weight: 900;
+        font-size: 22px;
+        letter-spacing: 0.02em;
+      }
+      nav div {
+        display: flex;
+        gap: clamp(14px, 2.5vw, 32px);
+        font-weight: 600;
+        font-size: 15px;
+      }
+      nav a:hover {
+        text-decoration: line-through;
+      }
+      .top {
+        padding: 130px 0 0;
+      }
+      .top h1 {
+        font-size: clamp(80px, 21vw, 340px);
+        padding: 0 var(--pad);
+      }
+      .top h1 span {
+        display: block;
+        overflow: hidden;
+        padding-bottom: 0.06em;
+      }
+      .top h1 i {
+        display: block;
+        font-style: normal;
+      }
+      .top h1 .r {
+        color: var(--red);
+      }
+      .tools {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        border-top: 3px solid var(--ink);
+        margin-top: clamp(20px, 3vw, 40px);
+        padding: 16px var(--pad);
+      }
+      .tools input {
+        border: 0;
+        border-bottom: 3px solid var(--ink);
+        background: transparent;
+        padding: 8px 0;
+        font-size: clamp(20px, 2.4vw, 32px);
+        font-weight: 700;
+        min-width: min(100%, 360px);
+        flex: 1;
+        max-width: 560px;
+        border-radius: 0;
+      }
+      .tools input::placeholder {
+        color: #aaa;
+      }
+      .chips {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .chips button {
+        border: 2px solid var(--ink);
+        background: #fff;
+        padding: 6px 16px;
+        font-weight: 700;
+        cursor: pointer;
+        transition:
+          background 0.2s,
+          color 0.2s;
+      }
+      .chips button:hover {
+        background: var(--ink);
+        color: #fff;
+      }
+      .chips button[aria-pressed="true"] {
+        background: var(--red);
+        border-color: var(--red);
+        color: #fff;
+      }
+      .count {
+        color: var(--mute);
+        font-weight: 600;
+      }
+      .list {
+        list-style: none;
+        border-top: 3px solid var(--ink);
+        margin: 0;
+      }
+      .list li {
+        display: grid;
+        grid-template-columns: clamp(50px, 8vw, 120px) 1.5fr 1fr 1fr;
+        align-items: baseline;
+        gap: 12px;
+        padding: clamp(14px, 2vw, 26px) var(--pad);
+        border-bottom: 1px solid var(--ink);
+        cursor: pointer;
+        transition:
+          padding 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+          background 0.35s,
+          color 0.35s;
+      }
+      .list li:hover,
+      .list li.open {
+        padding-left: calc(var(--pad) + clamp(10px, 2vw, 28px));
+        background: var(--ink);
+        color: #fff;
+      }
+      .list .n {
+        font-stretch: 62%;
+        font-weight: 900;
+        font-size: clamp(26px, 4vw, 60px);
+        line-height: 0.9;
+        color: var(--red);
+      }
+      .list .nm {
+        overflow-wrap: anywhere;
+        font-stretch: 62%;
+        font-weight: 900;
+        text-transform: uppercase;
+        font-size: clamp(30px, 5.4vw, 84px);
+        line-height: 0.9;
+        letter-spacing: -0.01em;
+      }
+      .list .mt {
+        font-size: clamp(17px, 1.8vw, 26px);
+        font-weight: 700;
+      }
+      .list .rl {
+        color: var(--mute);
+        font-weight: 600;
+        text-align: right;
+      }
+      .list li:hover .rl,
+      .list li.open .rl {
+        color: #bbb;
+      }
+      .ph {
+        display: none;
+        grid-column: 1/-1;
+        margin-top: 12px;
+        aspect-ratio: 16/9;
+        max-height: 60vh;
+        background: #222;
+        position: relative;
+        overflow: hidden;
+      }
+      .ph img,
+      #pv img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .ph span,
+      #pv span {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        color: #777;
+        font-weight: 700;
+        text-align: center;
+        padding: 8px;
+      }
+      .list li.open .ph {
+        display: block;
+      }
+      #pv {
+        position: fixed;
+        left: 0;
+        top: 0;
+        z-index: 30;
+        width: clamp(240px, 24vw, 380px);
+        aspect-ratio: 4/3;
+        background: #222;
+        border: 3px solid var(--red);
+        pointer-events: none;
+        opacity: 0;
+        overflow: hidden;
+      }
+      @media (hover: none) {
+        #pv {
+          display: none;
+        }
+      }
+      @media (hover: hover) {
+        .ph {
+          display: none !important;
+        }
+      }
+      .list li.hid {
+        display: none;
+      }
+      .empty {
+        padding: 40px var(--pad);
+        font-size: clamp(22px, 3vw, 40px);
+        font-weight: 700;
+      }
+      .join {
+        background: var(--ink);
+        color: #fff;
+        margin-top: clamp(70px, 10vw, 140px);
+        padding: clamp(60px, 10vw, 140px) var(--pad);
+      }
+      .join h2 {
+        font-size: clamp(56px, 12vw, 200px);
+        margin-bottom: clamp(24px, 4vw, 50px);
+      }
+      .join h2 em {
+        font-style: normal;
+        color: var(--red);
+      }
+      .join p {
+        font-size: clamp(20px, 2.4vw, 34px);
+        font-weight: 600;
+        line-height: 1.2;
+        max-width: 22em;
+        margin-bottom: 28px;
+      }
+      .join a.b {
+        display: inline-block;
+        background: var(--red);
+        color: #fff;
+        font-stretch: 62%;
+        font-weight: 900;
+        text-transform: uppercase;
+        font-size: clamp(28px, 4vw, 56px);
+        line-height: 1;
+        padding: 16px 28px;
+        transition:
+          background 0.25s,
+          color 0.25s;
+      }
+      .join a.b:hover {
+        background: #fff;
+        color: var(--ink);
+      }
+      footer {
+        padding: 28px var(--pad);
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        font-weight: 600;
+      }
+      footer b {
+        color: var(--red);
+      }
+      @media (max-width: 760px) {
+        nav div {
+          gap: 14px;
+          font-size: 13px;
+        }
+        .list li {
+          grid-template-columns: 44px 1fr;
+          row-gap: 2px;
+        }
+        .list li:hover {
+          padding-left: var(--pad);
+        }
+        .list li.open {
+          padding-left: var(--pad);
+        }
+        .list .mt,
+        .list .rl {
+          grid-column: 2;
+          text-align: left;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+        html {
+          scroll-behavior: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <b>ACR</b>
+      <div>
+        <a href="/#tentang">Tentang</a><a href="/#rules">Rules</a
+        ><a href="/#gabung">Gabung</a><a class="m" href="#">Member</a>
+      </div>
+    </nav>
+
+    <header class="top">
+      <h1 class="d" aria-label="Member Raise">
+        <span><i>Member</i></span
+        ><span><i class="r">Raise.</i></span>
+      </h1>
+      <div class="tools">
+        <input
+          id="q"
+          type="search"
+          placeholder="Cari nama atau motor"
+          aria-label="Cari member"
+        />
+        <div
+          class="chips"
+          id="chips"
+          role="group"
+          aria-label="Filter tipe motor"
+        ></div>
+        <span class="count" id="count" aria-live="polite"></span>
+      </div>
+    </header>
+
+    <ol class="list" id="list"></ol>
+    <div id="pv" aria-hidden="true"></div>
+    <p class="empty" id="empty" hidden>
+      Gak ketemu. Coba kata lain atau reset filter.
+    </p>
+
+    <section class="join" id="gabung">
+      <h2 class="d">Mau masuk<em>?</em></h2>
+      <p>
+        Ngopi dulu bareng arek-arek, baru kenal semua. Baca rules sebelum
+        dateng.
+      </p>
+      <a
+        class="b"
+        href="https://discord.gg/2xRjXPskT"
+        target="_blank"
+        rel="noopener"
+        >Gabung Discord</a
+      >
+    </section>
+
+    <footer>
+      <span>© Auto Club Raise. Malang.</span><b>Stop jomok saaken bojomu.</b>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script>
+      /* ===== EDIT DI SINI =====
+        Satu baris = satu member. Tambah / hapus / ubah bebas.
+        nama : nama atau nickname
+        motor: motornya (ditampilkan)
+        tipe : kategori buat tombol filter (bebas, misal Sport, Matic, Bebek, Klasik)
+        role : keterangan kecil (misal Founder, Member)
+        foto : link/path foto motor (misal "foto/r15.jpg"). Kosongin = tampil placeholder
+      */
+      var MEMBERS = [
+        {
+          nama: "Ken",
+          motor: "R15",
+          tipe: "Sport",
+          role: "Member",
+          foto: "/assets/image/member/ken.jpg",
+        },
+      ];
+      /* ===== SELESAI ===== */
+
+      (function () {
+        var list = document.getElementById("list"),
+          chips = document.getElementById("chips"),
+          q = document.getElementById("q"),
+          count = document.getElementById("count"),
+          empty = document.getElementById("empty");
+        var active = "Semua";
+        function esc(s) {
+          var d = document.createElement("div");
+          d.textContent = s == null ? "" : s;
+          return d.innerHTML;
+        }
+
+        list.innerHTML = MEMBERS.map(function (m, i) {
+          var ph = m.foto
+            ? '<img src="' +
+              esc(m.foto) +
+              '" alt="Foto ' +
+              esc(m.motor) +
+              '" loading="lazy">'
+            : "<span>Foto motor</span>";
+          return (
+            '<li data-f="' +
+            esc(m.foto || "") +
+            '" data-s="' +
+            esc(
+              (
+                m.nama +
+                " " +
+                m.motor +
+                " " +
+                m.tipe +
+                " " +
+                m.role
+              ).toLowerCase(),
+            ) +
+            '" data-t="' +
+            esc(m.tipe) +
+            '">' +
+            '<span class="n">' +
+            (i + 1) +
+            '</span><span class="nm">' +
+            esc(m.nama) +
+            "</span>" +
+            '<span class="mt">' +
+            esc(m.motor) +
+            '</span><span class="rl">' +
+            esc(m.role) +
+            '</span><div class="ph">' +
+            ph +
+            "</div></li>"
+          );
+        }).join("");
+
+        var tipe = ["Semua"];
+        MEMBERS.forEach(function (m) {
+          if (m.tipe && tipe.indexOf(m.tipe) < 0) tipe.push(m.tipe);
+        });
+        chips.innerHTML = tipe
+          .map(function (t) {
+            return (
+              '<button type="button" aria-pressed="' +
+              (t === active) +
+              '">' +
+              esc(t) +
+              "</button>"
+            );
+          })
+          .join("");
+
+        function apply() {
+          var v = q.value.trim().toLowerCase(),
+            n = 0;
+          list.querySelectorAll("li").forEach(function (li) {
+            var ok =
+              (active === "Semua" || li.dataset.t === active) &&
+              li.dataset.s.indexOf(v) > -1;
+            li.classList.toggle("hid", !ok);
+            if (ok) n++;
+          });
+          count.textContent = n + " dari " + MEMBERS.length + " member";
+          empty.hidden = n > 0;
+        }
+        chips.addEventListener("click", function (e) {
+          var b = e.target.closest("button");
+          if (!b) return;
+          active = b.textContent;
+          chips.querySelectorAll("button").forEach(function (x) {
+            x.setAttribute("aria-pressed", x === b);
+          });
+          apply();
+        });
+        q.addEventListener("input", apply);
+        apply();
+
+        // foto motor: desktop = ngikutin kursor pas hover, HP = tap buat buka/tutup
+        var pv = document.getElementById("pv"),
+          canHover = matchMedia("(hover:hover)").matches,
+          mx = 0,
+          my = 0;
+        var setX = function () {},
+          setY = function () {};
+        if (canHover) {
+          if (window.gsap) {
+            setX = gsap.quickTo(pv, "x", { duration: 0.45, ease: "power3" });
+            setY = gsap.quickTo(pv, "y", { duration: 0.45, ease: "power3" });
+          } else {
+            setX = function (v) {
+              pv.style.left = v + "px";
+            };
+            setY = function (v) {
+              pv.style.top = v + "px";
+            };
+          }
+          list.addEventListener("mouseover", function (e) {
+            var li = e.target.closest("li");
+            if (!li) return;
+            var f = li.dataset.f;
+            pv.innerHTML = f
+              ? '<img src="' + esc(f) + '" alt="">'
+              : "<span>Foto motor</span>";
+            pv.style.opacity = 1;
+          });
+          list.addEventListener("mouseleave", function () {
+            pv.style.opacity = 0;
+          });
+          list.addEventListener("mousemove", function (e) {
+            var w = pv.offsetWidth,
+              h = pv.offsetHeight;
+            var x = e.clientX + 28,
+              y = e.clientY - h / 2;
+            if (x + w > innerWidth - 12) x = e.clientX - w - 28;
+            y = Math.max(12, Math.min(y, innerHeight - h - 12));
+            setX(x);
+            setY(y);
+          });
+        } else {
+          list.addEventListener("click", function (e) {
+            var li = e.target.closest("li");
+            if (!li) return;
+            var was = li.classList.contains("open");
+            list.querySelectorAll("li.open").forEach(function (x) {
+              x.classList.remove("open");
+            });
+            if (!was) li.classList.add("open");
+          });
+        }
+
+        if (
+          !window.gsap ||
+          matchMedia("(prefers-reduced-motion: reduce)").matches
+        )
+          return;
+        gsap.registerPlugin(ScrollTrigger);
+        gsap.from(".top h1 i", {
+          yPercent: 110,
+          duration: 1.2,
+          ease: "power4.out",
+          stagger: 0.14,
+        });
+        gsap.from(".tools", { opacity: 0, y: 20, duration: 0.8, delay: 0.7 });
+        gsap.from(".list li", {
+          clipPath: "inset(0 100% 0 0)",
+          duration: 0.8,
+          ease: "power3.out",
+          stagger: 0.07,
+          delay: 0.5,
+        });
+        gsap.from(".join h2", {
+          xPercent: -8,
+          opacity: 0.15,
+          ease: "none",
+          scrollTrigger: {
+            trigger: ".join h2",
+            start: "top 95%",
+            end: "top 55%",
+            scrub: true,
+          },
+        });
+      })();
+    </script>
+  </body>
+</html>
