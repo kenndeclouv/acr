@@ -529,6 +529,103 @@
           grid-template-columns: 44px 1fr;
         }
       }
+      /* ===== MICRO INTERACTION (secukupnya) ===== */
+      html.lenis,
+      html.lenis body {
+        height: auto;
+      }
+      .lenis.lenis-smooth {
+        scroll-behavior: auto !important;
+      }
+      .lenis.lenis-stopped {
+        overflow: hidden;
+      }
+      .progress {
+        position: fixed;
+        left: 0;
+        top: 0;
+        height: 4px;
+        width: 100%;
+        background: var(--red);
+        transform-origin: 0 50%;
+        transform: scaleX(0);
+        z-index: 40;
+      }
+      nav a {
+        background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px
+          no-repeat;
+        transition: background-size 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      nav a:hover,
+      nav a.on {
+        background-size: 100% 2px;
+        text-decoration: none;
+      }
+      .ch {
+        display: inline-block;
+        font: inherit;
+      }
+      .h1 i {
+        white-space: nowrap;
+      }
+      html {
+        scrollbar-width: none;
+      }
+      html::-webkit-scrollbar {
+        display: none;
+      }
+      .loop-clone {
+        overflow: hidden;
+      }
+      .ready .h1 span {
+        overflow: visible;
+      }
+      .lk a::after {
+        content: "↗";
+        font-stretch: 100%;
+        font-weight: 500;
+        font-size: 0.5em;
+        opacity: 0;
+        transform: translate(-12px, 12px);
+        transition:
+          opacity 0.25s,
+          transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      .lk a:hover::after {
+        opacity: 1;
+        transform: none;
+      }
+      .ring {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 36px;
+        height: 36px;
+        margin: -18px 0 0 -18px;
+        border: 2px solid #fff;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 60;
+        mix-blend-mode: difference;
+        opacity: 0;
+        transition:
+          width 0.25s,
+          height 0.25s,
+          margin 0.25s,
+          background 0.25s,
+          opacity 0.3s;
+      }
+      .ring.big {
+        width: 76px;
+        height: 76px;
+        margin: -38px 0 0 -38px;
+        background: #fff;
+      }
+      @media (hover: none) {
+        .ring {
+          display: none;
+        }
+      }
       @media (prefers-reduced-motion: reduce) {
         * {
           transition: none !important;
@@ -697,6 +794,7 @@
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
     <script>
       (function () {
         if (
@@ -705,9 +803,36 @@
         )
           return;
         gsap.registerPlugin(ScrollTrigger);
+        function split(el) {
+          Array.from(el.childNodes).forEach(function (n) {
+            if (n.nodeType === 3) {
+              var f = document.createDocumentFragment();
+              n.textContent.split("").forEach(function (c) {
+                if (/\s/.test(c)) f.appendChild(document.createTextNode(c));
+                else {
+                  var b = document.createElement("b");
+                  b.className = "ch";
+                  b.textContent = c;
+                  f.appendChild(b);
+                }
+              });
+              n.replaceWith(f);
+            } else if (n.nodeType === 1 && !n.classList.contains("logo"))
+              split(n);
+          });
+        }
+        document.querySelectorAll(".d").forEach(split);
         // satu momen utama: judul naik, logo muter masuk
-        var tl = gsap.timeline({ defaults: { ease: "power4.out" } });
-        tl.from(".h1 i", { yPercent: 110, duration: 1.2, stagger: 0.14 })
+        var tl = (window.__tl = gsap.timeline({
+          defaults: { ease: "power4.out" },
+        }));
+        tl.from(".h1 .ch", {
+          yPercent: 130,
+          rotate: 7,
+          duration: 1.15,
+          stagger: 0.022,
+          ease: "expo.out",
+        })
           .from(
             ".hero .logo",
             { rotation: -40, scale: 0.7, opacity: 0, duration: 1.5 },
@@ -742,15 +867,38 @@
             },
           },
         );
+        // huruf loncat pas dilewati kursor
+        document.querySelectorAll(".d .ch").forEach(function (c) {
+          c.addEventListener("mouseenter", function () {
+            if (c.closest(".h1") && tl.progress() < 1) return;
+            gsap.fromTo(
+              c,
+              { yPercent: 0 },
+              {
+                yPercent: -16,
+                duration: 0.22,
+                yoyo: true,
+                repeat: 1,
+                ease: "power2.out",
+                overwrite: "auto",
+              },
+            );
+          });
+        });
+        tl.then(function () {
+          document.body.classList.add("ready");
+        });
         // marquee
         var m = document.querySelector(".mq div");
         m.parentNode.appendChild(m.cloneNode(true));
-        gsap.to(".mq div", {
+        window.__mq = gsap.to(".mq div", {
           xPercent: -100,
           ease: "none",
           duration: 28,
           repeat: -1,
         });
+        // mulai dari tengah biar bisa jalan mundur tanpa mentok
+        window.__mq.totalTime(28 * 500);
         // judul section: huruf geser pas di-scroll
         gsap.utils.toArray(".d").forEach(function (el) {
           if (el.classList.contains("h1")) return;
@@ -772,6 +920,155 @@
           ease: "power3.out",
           stagger: 0.06,
           scrollTrigger: { trigger: ".rl", start: "top 80%" },
+        });
+      })();
+    </script>
+    <script>
+      (function () {
+        var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+        var hasG = !!window.gsap && !reduce;
+
+        // progress bar
+        var bar = document.createElement("div");
+        bar.className = "progress";
+        document.body.appendChild(bar);
+        function prog() {
+          var c = document.querySelector(".loop-clone");
+          var h = c
+            ? c.offsetTop
+            : document.documentElement.scrollHeight - innerHeight;
+          bar.style.transform =
+            "scaleX(" + (h > 0 ? Math.min(scrollY / h, 1) : 0) + ")";
+        }
+        addEventListener("scroll", prog, { passive: true });
+        prog();
+
+        // menu aktif sesuai section
+        if ("IntersectionObserver" in window) {
+          var io = new IntersectionObserver(
+            function (es) {
+              es.forEach(function (e) {
+                if (!e.isIntersecting) return;
+                document.querySelectorAll("nav a").forEach(function (a) {
+                  a.classList.toggle(
+                    "on",
+                    a.getAttribute("href") === "#" + e.target.id,
+                  );
+                });
+              });
+            },
+            { rootMargin: "-40% 0px -55% 0px" },
+          );
+          document
+            .querySelectorAll("section[id], header.hero")
+            .forEach(function (x) {
+              io.observe(x);
+            });
+        }
+
+        // smooth scroll (Lenis) nyambung ke GSAP
+        if (!reduce && window.Lenis) {
+          var lenis = (window.__lenis = new Lenis({
+            lerp: 0.08,
+            smoothWheel: true,
+            syncTouch: true,
+            infinite: true,
+          }));
+          document.documentElement.style.scrollBehavior = "auto";
+
+          // salinan hero di paling bawah, biar sambungan ke atas gak kelihatan
+          var makeLoop = function () {
+            var clone = document.querySelector(".hero").cloneNode(true);
+            clone.querySelectorAll("[style]").forEach(function (e) {
+              e.removeAttribute("style");
+            });
+            var wrap = document.createElement("div");
+            wrap.className = "loop-clone";
+            wrap.setAttribute("aria-hidden", "true");
+            wrap.setAttribute("inert", "");
+            var size = function () {
+              // tinggi jendela loop = layar, isinya = persis setinggi hero asli
+              wrap.style.height = innerHeight + "px";
+              clone.style.height =
+                document.querySelector(".hero").offsetHeight + "px";
+              lenis.resize();
+            };
+            wrap.appendChild(clone);
+            document.querySelector("footer").after(wrap);
+            addEventListener("resize", size);
+            addEventListener("load", size);
+            if (document.fonts) document.fonts.ready.then(size);
+            size();
+            if (window.ScrollTrigger) ScrollTrigger.refresh();
+          };
+          // dipasang dari awal, jadi scroll ke atas pas baru load udah nyambung
+          makeLoop();
+          // kalau keburu di-scroll, intro langsung diselesaikan biar sambungannya sama
+          var skip = function () {
+            if (window.__tl) window.__tl.progress(1);
+          };
+          addEventListener("wheel", skip, { once: true, passive: true });
+          addEventListener("touchmove", skip, { once: true, passive: true });
+          if (window.gsap && window.ScrollTrigger) {
+            lenis.on("scroll", ScrollTrigger.update);
+            gsap.ticker.add(function (t) {
+              lenis.raf(t * 1000);
+            });
+            gsap.ticker.lagSmoothing(0);
+          } else {
+            (function raf(t) {
+              lenis.raf(t);
+              requestAnimationFrame(raf);
+            })(0);
+          }
+          document.addEventListener("click", function (e) {
+            var a = e.target.closest('a[href^="#"]');
+            if (!a || a.getAttribute("href") === "#") return;
+            var el = document.querySelector(a.getAttribute("href"));
+            if (!el) return;
+            e.preventDefault();
+            lenis.scrollTo(el);
+          });
+        }
+
+        if (!hasG) return;
+
+        // marquee: scroll ke bawah = jalan ke kiri, scroll ke atas = jalan ke kanan
+        var mq = window.__mq;
+        if (mq && window.ScrollTrigger) {
+          var dir = 1,
+            t;
+          if (window.__lenis)
+            window.__lenis.on("scroll", function (l) {
+              if (l.direction) dir = l.direction;
+              var v = Math.min(Math.abs(l.velocity) / 4, 5);
+              mq.timeScale(dir * (1 + v));
+              clearTimeout(t);
+              t = setTimeout(function () {
+                gsap.to(mq, { timeScale: dir, duration: 0.8 });
+              }, 120);
+            });
+        }
+
+        if (!fine) return;
+
+        // kursor ring
+        var ring = document.createElement("div");
+        ring.className = "ring";
+        document.body.appendChild(ring);
+        var rx = gsap.quickTo(ring, "x", { duration: 0.35, ease: "power3" });
+        var ry = gsap.quickTo(ring, "y", { duration: 0.35, ease: "power3" });
+        addEventListener("mousemove", function (e) {
+          ring.style.opacity = 1;
+          rx(e.clientX);
+          ry(e.clientY);
+        });
+        document.documentElement.addEventListener("mouseleave", function () {
+          ring.style.opacity = 0;
+        });
+        document.addEventListener("mouseover", function (e) {
+          ring.classList.toggle("big", !!e.target.closest("a, .rl li"));
         });
       })();
     </script>
