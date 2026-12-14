@@ -541,6 +541,7 @@
         overflow: hidden;
       }
       .progress {
+        display: none;
         position: fixed;
         left: 0;
         top: 0;
@@ -568,6 +569,7 @@
       .h1 i {
         white-space: nowrap;
       }
+      /* INFINITE SCROLL (nonaktif)
       html {
         scrollbar-width: none;
       }
@@ -577,6 +579,7 @@
       .loop-clone {
         overflow: hidden;
       }
+      */
       .ready .h1 span {
         overflow: visible;
       }
@@ -640,8 +643,11 @@
     <nav>
       <b>ACR</b>
       <div>
-        <a href="#tentang">Tentang</a><a href="#rules">Rules</a
-        ><a href="#gabung">Gabung</a><a class="m" href="/member/">Member</a>
+        <a class="m" href="#">Home</a>
+        <!-- <a href="#tentang">Tentang</a>
+        <a href="#rules">Rules</a>
+        <a href="#gabung">Gabung</a> -->
+        <a class="m" href="/member/">Member</a>
       </div>
     </nav>
 
@@ -972,11 +978,14 @@
           var lenis = (window.__lenis = new Lenis({
             lerp: 0.08,
             smoothWheel: true,
+            /* INFINITE SCROLL (nonaktif)
             syncTouch: true,
             infinite: true,
+            */
           }));
           document.documentElement.style.scrollBehavior = "auto";
 
+          /* INFINITE SCROLL (nonaktif)
           // salinan hero di paling bawah, biar sambungan ke atas gak kelihatan
           var makeLoop = function () {
             var clone = document.querySelector(".hero").cloneNode(true);
@@ -1010,6 +1019,7 @@
           };
           addEventListener("wheel", skip, { once: true, passive: true });
           addEventListener("touchmove", skip, { once: true, passive: true });
+          */
           if (window.gsap && window.ScrollTrigger) {
             lenis.on("scroll", ScrollTrigger.update);
             gsap.ticker.add(function (t) {

@@ -515,6 +515,7 @@
       html.lenis body {
         height: auto;
       }
+      /* INFINITE SCROLL (nonaktif)
       html {
         scrollbar-width: none;
       }
@@ -534,7 +535,9 @@
       .loop-clone {
         overflow: hidden;
       }
+      */
       .progress {
+        display: none;
         position: fixed;
         left: 0;
         top: 0;
@@ -600,8 +603,11 @@
     <nav>
       <b>ACR</b>
       <div>
-        <a href="/#tentang">Tentang</a><a href="/#rules">Rules</a
-        ><a href="/#gabung">Gabung</a><a class="m" href="#">Member</a>
+        <a href="/">Home</a>
+        <!-- <a href="/#tentang">Tentang</a>
+        <a href="/#rules">Rules</a>
+        <a href="/#gabung">Gabung</a> -->
+        <a class="m" href="#">Member</a>
       </div>
     </nav>
 
@@ -973,8 +979,10 @@
         var lenis = new Lenis({
           lerp: 0.08,
           smoothWheel: true,
+          /* INFINITE SCROLL (nonaktif)
           syncTouch: true,
           infinite: true,
+          */
         });
         document.documentElement.style.scrollBehavior = "auto";
         lenis.on("scroll", ScrollTrigger.update);
@@ -983,6 +991,7 @@
         });
         gsap.ticker.lagSmoothing(0);
 
+        /* INFINITE SCROLL (nonaktif)
         // salinan isi halaman di paling bawah, setinggi satu layar
         var parts = document.querySelectorAll(
           "body > header, body > ol, body > .empty, body > .join, body > footer",
@@ -1029,6 +1038,7 @@
         };
         addEventListener("wheel", skip, { once: true, passive: true });
         addEventListener("touchmove", skip, { once: true, passive: true });
+        */
 
         document
           .querySelector("nav a.m")
